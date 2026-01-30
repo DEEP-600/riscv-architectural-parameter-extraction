@@ -1,0 +1,54 @@
+snippets:
+
+  - snippet_id: privileged_spec_19_3_1
+    source: "RISC-V Privileged ISA Specification, Section 19.3.1"
+    topic: "Cache Organization and Cache Block Properties"
+
+    parameters:
+    
+      - name: cache_capacity
+        description: >
+          The total storage capacity of a cache, determined by the hardware
+          implementer.
+        type: implementation-specific
+        constraints: none specified
+
+      - name: cache_organization
+        description: >
+          The structural organization of the cache, such as how memory
+          addresses are mapped to cache storage.
+        type: implementation-specific
+        constraints: none specified
+
+      - name: cache_block_size
+        description: >
+          The size of a cache block, representing a contiguous, naturally
+          aligned power-of-two (NAPOT) range of memory locations.
+        type: implementation-specific
+        constraints: >
+          Must be a naturally aligned power-of-two (NAPOT) size;
+          shall be uniform throughout the system for the initial
+          Cache Management Operations (CMO) extensions.
+
+    notes: >
+      The specification states that cache block size shall be uniform throughout
+      the system for the initial CMO extensions. This property is modeled as a
+      constraint on the cache_block_size parameter rather than as a separate
+      architectural parameter, since it does not represent an independent
+      design-time choice.
+
+
+  - snippet_id: privileged_spec_2_1
+    source: "RISC-V Privileged ISA Specification, Section 2.1"
+    topic: "CSR Address Mapping and Accessibility Conventions"
+
+    parameters: []
+
+    notes: >
+      This snippet defines fixed architectural conventions for CSR address
+      encoding, including the size of the CSR address space and the mapping of
+      CSR address bits to read/write accessibility and privilege level.
+      Although these conventions significantly affect architectural behavior,
+      they are not described by the specification as implementation-defined or
+      optional design-time choices. Therefore, no architectural parameters are
+      extracted for this snippet.
